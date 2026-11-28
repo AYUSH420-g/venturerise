@@ -31,8 +31,8 @@ export const heroContent = {
 
 export const founderMission = {
   quote: "At venturerise, we’re more than just a team of designers, marketers and developers—we’re passionate creators who craft digital experiences that truly connect with your customers. Our mission is to build brands that not only capture attention but also leave a lasting mark and create unforgettable connections.",
-  author: "Ayush Patel",
-  role: "Founder & CEO",
+  author: "Krunal Soni & Ayush Soni",
+  role: "Co-Founders & CEOs",
   company: "venturerise"
 };
 
@@ -84,11 +84,60 @@ export const techStackLogos = [
   { name: "AWS", icon: "Cloud" }
 ];
 
+// Updated stats: 5+ projects, 99% satisfaction, industry experience removed
 export const statsData = [
-  { value: "100+", label: "Projects Completed" },
-  { value: "98%", label: "Client Satisfaction" },
-  { value: "5+ Years", label: "Industry Experience" },
+  { value: "5+", label: "Projects Completed" },
+  { value: "99%", label: "Client Satisfaction" },
   { value: "24/7", label: "Ongoing Assistance" }
+];
+
+// The 5 specified clients
+export const ourClients = [
+  {
+    id: "chocoriches",
+    name: "Chocoriches",
+    industry: "Cake Shop",
+    category: "Website Making & Marketing",
+    tag: "Cake Shop & Bakery",
+    image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80",
+    description: "Custom online bakery storefront with live cake ordering, direct WhatsApp delivery enquiries, and local targeted ads."
+  },
+  {
+    id: "jn-sons",
+    name: "JN Sons",
+    industry: "Jewellery Shop",
+    category: "Website Making",
+    tag: "Fine Jewellery & Gold",
+    image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80",
+    description: "Luxurious digital catalogue and showroom website showcasing exquisite gold, diamond, and bridal jewellery collections."
+  },
+  {
+    id: "iraaitaa",
+    name: "Iraaitaa",
+    industry: "Jewellery Shop",
+    category: "Digital Marketing",
+    tag: "Designer Jewellery",
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80",
+    description: "Targeted Instagram & Meta performance marketing campaigns expanding designer jewellery reach and driving direct enquiries."
+  },
+  {
+    id: "anonymous-law-firm",
+    name: "Anonymous Law Firm",
+    industry: "Law Firm",
+    category: "Website Making",
+    tag: "Legal Practice & Advocates",
+    image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80",
+    description: "Authoritative, confidential legal website with structured practice area guides and secure consultation booking."
+  },
+  {
+    id: "doctor-service",
+    name: "Doctor Service",
+    industry: "Healthcare & Clinic",
+    category: "Website Making & Marketing",
+    tag: "Medical Clinic & Specialist",
+    image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80",
+    description: "Patient-first healthcare website with one-click appointment scheduling, Google Business local SEO, and medical services directory."
+  }
 ];
 
 export const processSteps = [
@@ -159,54 +208,23 @@ export const whyChooseUsDark = [
   }
 ];
 
-export const portfolioShowcase = [
-  {
-    title: "Kinship Luxe Skin",
-    category: "Website Making",
-    tag: "E-Commerce & Branding",
-    image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
-    description: "Clean, ultra-fast online beauty storefront with smooth checkout and modern aesthetic."
-  },
-  {
-    title: "Apex Nutrition & Greens",
-    category: "Digital Marketing",
-    tag: "Meta Ads & Funnel",
-    image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80",
-    description: "Scaled monthly ad ROAS from 1.8x to 4.3x through targeted video ad creatives and landing page redesign."
-  },
-  {
-    title: "Studio Neelo Architecture",
-    category: "Website Making",
-    tag: "Portfolio & Corporate",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
-    description: "Minimalist, typography-driven showcase website for high-end residential architects."
-  },
-  {
-    title: "Gourmet Bistro & Cafe",
-    category: "Digital Marketing",
-    tag: "Local SEO & Google Ads",
-    image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
-    description: "Over 350+ monthly direct table bookings generated through localized search advertising."
-  }
-];
-
 export const clientReviews = [
   {
-    quote: "Partnering with venturerise for our website and digital campaigns was the single best decision for our brand. Their creative approach helped us stand out in a crowded market and doubled our inbound enquiries within 6 weeks!",
-    client: "Rajesh Sharma",
-    company: "Founder, Zenith Lifestyle",
+    quote: "Partnering with venturerise for Chocoriches was the best decision. Their website design and local marketing doubled our online custom cake orders in the very first month!",
+    client: "Chocoriches",
+    company: "Artisanal Cake Shop",
     rating: 5
   },
   {
-    quote: "The website they built is lightning fast and looks incredible on every mobile screen. Transparent, responsive, and genuinely care about our business outcomes. Highly recommended!",
-    client: "Priya Mehta",
-    company: "Marketing Director, Aura Tech",
+    quote: "JN Sons needed a website that conveyed royal luxury and trust. The venturerise team delivered beyond our expectations with a stunning digital catalogue.",
+    client: "JN Sons",
+    company: "Fine Jewellery",
     rating: 5
   },
   {
-    quote: "From day one, the process was transparent and smooth. Our Meta ads campaigns delivered profitable ROAS in the very first month. We consider venturerise an extension of our internal team.",
-    client: "Vikram Singhania",
-    company: "Co-Founder, UrbanCraft",
+    quote: "Iraaitaa's Instagram and ad reach expanded tremendously thanks to their creative performance marketing. Clear reporting and great ROI.",
+    client: "Iraaitaa",
+    company: "Designer Jewellery",
     rating: 5
   }
 ];

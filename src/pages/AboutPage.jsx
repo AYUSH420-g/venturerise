@@ -8,6 +8,21 @@ export default function AboutPage({ setCurrentRoute }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const leaders = [
+    {
+      name: "Krunal Soni",
+      role: "Co-Founder & CEO",
+      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+      bio: "Leading business strategy, client partnerships, and performance digital marketing."
+    },
+    {
+      name: "Ayush Soni",
+      role: "Co-Founder & CEO",
+      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
+      bio: "Leading creative web development, UX architecture, and modern technical execution."
+    }
+  ];
+
   return (
     <div className="min-h-screen bg-white text-[#111216] selection:bg-[#115cfa] selection:text-white">
       
@@ -25,7 +40,7 @@ export default function AboutPage({ setCurrentRoute }) {
           </h1>
 
           <p className="mt-6 text-lg sm:text-xl text-[#606470] max-w-2xl mx-auto leading-relaxed">
-            Based in Ahmedabad, Gujarat, {siteConfig.name} helps ambitious businesses stand out with high-converting digital marketing and bespoke, ultra-fast websites.
+            Based in Ahmedabad, Gujarat, {siteConfig.name} is led by Krunal Soni and Ayush Soni to help ambitious businesses thrive with high-converting digital marketing and bespoke, ultra-fast websites.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -47,8 +62,47 @@ export default function AboutPage({ setCurrentRoute }) {
         </div>
       </section>
 
-      {/* 2. FOUNDER MISSION BANNER */}
+      {/* 2. LEADERSHIP TEAM: KRUNAL SONI & AYUSH SONI */}
       <section className="py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12 space-y-3">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#115cfa]">
+            LEADERSHIP
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-black text-[#111216]">
+            Meet the Co-Founders & CEOs
+          </h2>
+          <p className="text-[#606470] text-base">
+            Direct leadership and hands-on execution for every client project.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {leaders.map((leader, idx) => (
+            <div 
+              key={idx}
+              className="p-8 rounded-3xl bg-white border border-gray-200 hover:border-[#115cfa] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left"
+            >
+              <div className="w-24 h-24 rounded-2xl overflow-hidden shadow-md shrink-0 border border-gray-200">
+                <img 
+                  src={leader.image} 
+                  alt={leader.name}
+                  className="w-full h-full object-cover" 
+                />
+              </div>
+              <div className="space-y-2">
+                <span className="text-xs font-black px-3 py-1 rounded-full bg-blue-50 text-[#115cfa]">
+                  {leader.role}
+                </span>
+                <h3 className="text-2xl font-black text-[#111216]">{leader.name}</h3>
+                <p className="text-sm text-[#606470] leading-relaxed">{leader.bio}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. FOUNDER MISSION BANNER */}
+      <section className="py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl sm:rounded-4xl bg-[#115cfa] text-white p-8 sm:p-14 text-center shadow-2xl space-y-6">
           <p className="text-2xl sm:text-3xl font-bold leading-relaxed">
             "{founderMission.quote}"
@@ -60,7 +114,7 @@ export default function AboutPage({ setCurrentRoute }) {
         </div>
       </section>
 
-      {/* 3. OUR PHILOSOPHY (DARK THEME SECTION) */}
+      {/* 4. OUR PHILOSOPHY (DARK THEME SECTION) */}
       <section className="py-24 bg-[#101213] text-white bg-grid-pattern-dark">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -123,14 +177,14 @@ export default function AboutPage({ setCurrentRoute }) {
         </div>
       </section>
 
-      {/* 4. PRE-FOOTER CTA */}
+      {/* 5. PRE-FOOTER CTA */}
       <section className="py-24 bg-[#115cfa] text-white text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <h2 className="text-4xl sm:text-6xl font-black text-white tracking-tight">
             Ready to Take Your Brand Further?
           </h2>
           <p className="text-lg text-blue-100 max-w-xl mx-auto">
-            Schedule a conversation with {siteConfig.name} today. Let’s talk about your next big milestone.
+            Schedule a conversation with Krunal Soni & Ayush Soni today. Let’s talk about your next big milestone.
           </p>
           <div className="pt-4">
             <button

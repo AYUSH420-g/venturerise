@@ -3,12 +3,13 @@ import {
   ArrowRight, ArrowUpRight, Check, ChevronDown, 
   Target, Code, Star, Plus, Minus,
   Sparkles, DollarSign, Calendar, Maximize2, ShieldCheck,
-  Users, Compass, FileCheck, Laptop, CheckCircle, Rocket, Headphones
+  Users, Compass, FileCheck, Laptop, CheckCircle, Rocket, Headphones,
+  Store, Gem, Scale, Stethoscope, Cake
 } from 'lucide-react';
 import { 
   siteConfig, heroContent, founderMission, 
   coreServices, techStackLogos, statsData, 
-  processSteps, whyChooseUsDark, portfolioShowcase, 
+  processSteps, whyChooseUsDark, ourClients, 
   clientReviews, faqList 
 } from '../data/websiteData';
 
@@ -54,6 +55,17 @@ export default function HomePage({ setCurrentRoute }) {
       case 'Maximize2': return <Maximize2 className="w-7 h-7 text-[#84f100]" />;
       case 'ShieldCheck':
       default: return <ShieldCheck className="w-7 h-7 text-[#84f100]" />;
+    }
+  };
+
+  const getClientIcon = (id) => {
+    switch (id) {
+      case 'chocoriches': return <Cake className="w-4 h-4 text-[#185bff]" />;
+      case 'jn-sons':
+      case 'iraaitaa': return <Gem className="w-4 h-4 text-[#185bff]" />;
+      case 'anonymous-law-firm': return <Scale className="w-4 h-4 text-[#185bff]" />;
+      case 'doctor-service':
+      default: return <Stethoscope className="w-4 h-4 text-[#185bff]" />;
     }
   };
 
@@ -131,7 +143,6 @@ export default function HomePage({ setCurrentRoute }) {
 
         {/* Endless Marquee Loop */}
         <div className="relative w-full overflow-hidden flex items-center py-2">
-          {/* Edge gradients */}
           <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
           <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
@@ -149,11 +160,10 @@ export default function HomePage({ setCurrentRoute }) {
         </div>
       </section>
 
-      {/* 3. VIBRANT ROYAL BLUE MISSION STATEMENT CARD - EXACT CODEGHOST STYLE */}
+      {/* 3. VIBRANT ROYAL BLUE MISSION STATEMENT CARD - CO-FOUNDERS & CEOS */}
       <section className="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl sm:rounded-4xl bg-[#185bff] text-white p-8 sm:p-14 lg:p-18 text-center relative shadow-2xl overflow-hidden">
           
-          {/* Subtle decorative glow circle inside card */}
           <div className="absolute -top-24 -right-24 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
           <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-blue-800/40 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -162,20 +172,29 @@ export default function HomePage({ setCurrentRoute }) {
               "{founderMission.quote}"
             </p>
 
-            {/* Founder Avatar & Title */}
+            {/* Co-Founders & CEOs Attribution */}
             <div className="pt-4 flex flex-col items-center justify-center gap-3">
-              <div className="w-16 h-16 rounded-full overflow-hidden ring-4 ring-white/30 bg-white/10 flex items-center justify-center shadow-lg">
-                <img 
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" 
-                  alt={founderMission.author}
-                  className="w-full h-full object-cover" 
-                />
+              <div className="flex items-center justify-center -space-x-3">
+                <div className="w-14 h-14 rounded-full overflow-hidden ring-4 ring-white/30 bg-white/10 flex items-center justify-center shadow-lg z-10">
+                  <img 
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" 
+                    alt="Krunal Soni"
+                    className="w-full h-full object-cover" 
+                  />
+                </div>
+                <div className="w-14 h-14 rounded-full overflow-hidden ring-4 ring-white/30 bg-white/10 flex items-center justify-center shadow-lg">
+                  <img 
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" 
+                    alt="Ayush Soni"
+                    className="w-full h-full object-cover" 
+                  />
+                </div>
               </div>
               <div>
-                <p className="text-lg font-bold text-white tracking-wide">
+                <p className="text-xl font-black text-white tracking-wide">
                   {founderMission.author}
                 </p>
-                <p className="text-sm text-blue-100 font-medium">
+                <p className="text-sm text-blue-100 font-semibold tracking-wide mt-0.5">
                   {founderMission.role} · {siteConfig.name}
                 </p>
               </div>
@@ -189,7 +208,6 @@ export default function HomePage({ setCurrentRoute }) {
       <section id="services" className="py-20 bg-white border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#185bff] text-xs font-extrabold uppercase tracking-wider">
               <span>OUR CORE EXPERTISE</span>
@@ -203,7 +221,6 @@ export default function HomePage({ setCurrentRoute }) {
             </p>
           </div>
 
-          {/* 2 Big Service Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
             {coreServices.map((service) => {
               const isMarketing = service.id === 'digital-marketing';
@@ -212,7 +229,6 @@ export default function HomePage({ setCurrentRoute }) {
                   key={service.id}
                   className="group relative rounded-3xl bg-white border border-gray-200 hover:border-[#185bff] p-8 sm:p-10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
                 >
-                  {/* Top Header */}
                   <div>
                     <div className="flex items-center justify-between pb-6 border-b border-gray-100">
                       <span className="text-4xl sm:text-5xl font-black text-[#185bff] tracking-tight">
@@ -233,7 +249,6 @@ export default function HomePage({ setCurrentRoute }) {
                       {service.description}
                     </p>
 
-                    {/* Features Deliverables List */}
                     <div className="mt-8 pt-6 border-t border-gray-100 space-y-3">
                       <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">
                         What You Get:
@@ -249,7 +264,6 @@ export default function HomePage({ setCurrentRoute }) {
                     </div>
                   </div>
 
-                  {/* Card Bottom CTA */}
                   <div className="mt-10 pt-6">
                     <button
                       onClick={() => nav('/contact')}
@@ -267,16 +281,16 @@ export default function HomePage({ setCurrentRoute }) {
         </div>
       </section>
 
-      {/* 5. STATS & WHAT SETS US APART */}
+      {/* 5. STATS (5+ PROJECTS COMPLETED, 99% CLIENT SATISFACTION - INDUSTRY EXPERIENCE REMOVED) */}
       <section className="py-16 bg-gray-50 border-y border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-center">
             {statsData.map((stat, idx) => (
-              <div key={idx} className="p-6 rounded-2xl bg-white border border-gray-200/80 shadow-xs">
-                <p className="text-3xl sm:text-5xl font-black text-[#185bff] tracking-tight">
+              <div key={idx} className="p-8 rounded-3xl bg-white border border-gray-200/80 shadow-xs hover:border-[#185bff] transition-all">
+                <p className="text-4xl sm:text-6xl font-black text-[#185bff] tracking-tight">
                   {stat.value}
                 </p>
-                <p className="mt-2 text-sm sm:text-base font-semibold text-[#606470]">
+                <p className="mt-2 text-base font-bold text-[#111216]">
                   {stat.label}
                 </p>
               </div>
@@ -325,7 +339,6 @@ export default function HomePage({ setCurrentRoute }) {
               </div>
             ))}
 
-            {/* Final card in process grid: CTA card */}
             <div className="p-8 rounded-3xl bg-[#185bff] text-white flex flex-col justify-between shadow-xl">
               <div className="space-y-4">
                 <span className="text-xs font-black px-3 py-1 rounded-full bg-white/20 text-white">
@@ -335,7 +348,7 @@ export default function HomePage({ setCurrentRoute }) {
                   Let’s Build Something Unforgettable
                 </h3>
                 <p className="text-sm text-blue-100 leading-relaxed">
-                  Schedule your free initial discovery consultation today.
+                  Schedule your free discovery consultation with Krunal & Ayush today.
                 </p>
               </div>
               <div className="pt-6">
@@ -403,20 +416,20 @@ export default function HomePage({ setCurrentRoute }) {
         </div>
       </section>
 
-      {/* 9. OUR WORK / SHOWCASE SECTION */}
+      {/* 9. OUR CLIENTS & WORK SHOWCASE (FEATURING THE 5 SPECIFIED CLIENTS) */}
       <section id="work" className="py-24 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#185bff] text-xs font-extrabold uppercase tracking-wider mb-3">
-                <span>PORTFOLIO</span>
+                <span>OUR CLIENTS & PORTFOLIO</span>
               </div>
               <h2 className="text-3xl sm:text-5xl font-black text-[#111216] tracking-tight">
-                Our Recent Work
+                Brands That Trust Us
               </h2>
-              <p className="text-[#606470] mt-2 text-base sm:text-lg">
-                A glimpse into our journey of building unforgettable digital experiences.
+              <p className="text-[#606470] mt-2 text-base sm:text-lg max-w-2xl">
+                From gourmet bakeries and luxury jewellery houses to legal practices and healthcare clinics—here are our 5 featured client projects.
               </p>
             </div>
             <div>
@@ -424,52 +437,104 @@ export default function HomePage({ setCurrentRoute }) {
                 onClick={() => nav('/contact')}
                 className="px-6 py-3 rounded-full border border-gray-300 hover:border-[#111216] font-bold text-sm text-[#111216] transition-colors cursor-pointer"
               >
-                Start Your Project
+                Become Our Next Client
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-            {portfolioShowcase.map((project, idx) => (
+          {/* Client Quick Directory Pills */}
+          <div className="flex flex-wrap items-center gap-3 mb-12">
+            {ourClients.map((client) => (
               <div 
-                key={idx}
-                className="group rounded-3xl overflow-hidden border border-gray-200 bg-white hover:border-[#185bff] transition-all duration-300 shadow-xs hover:shadow-xl"
+                key={client.id}
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 border border-gray-200 text-sm font-bold text-[#111216] shadow-2xs"
               >
-                <div className="relative aspect-video overflow-hidden bg-gray-100">
-                  <img 
-                    src={project.image} 
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3.5 py-1 rounded-full bg-white/90 backdrop-blur-md text-[#111216] font-bold text-xs uppercase tracking-wider shadow-sm">
-                      {project.tag}
-                    </span>
+                {getClientIcon(client.id)}
+                <span>{client.name}</span>
+                <span className="text-xs font-normal text-gray-500">({client.industry})</span>
+              </div>
+            ))}
+          </div>
+
+          {/* 5 Client Showcase Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {ourClients.map((client, idx) => (
+              <div 
+                key={client.id}
+                className={`group rounded-3xl overflow-hidden border border-gray-200 bg-white hover:border-[#185bff] transition-all duration-300 shadow-xs hover:shadow-xl flex flex-col justify-between ${
+                  idx === 0 ? 'md:col-span-2 lg:col-span-2' : ''
+                }`}
+              >
+                <div>
+                  <div className={`relative overflow-hidden bg-gray-100 ${idx === 0 ? 'aspect-[21/9]' : 'aspect-video'}`}>
+                    <img 
+                      src={client.image} 
+                      alt={client.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                    />
+                    <div className="absolute top-4 left-4 flex gap-2">
+                      <span className="px-3.5 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#111216] font-bold text-xs uppercase tracking-wider shadow-sm">
+                        {client.industry}
+                      </span>
+                      <span className="px-3 py-1 rounded-full bg-[#185bff] text-white font-bold text-xs uppercase tracking-wider shadow-sm">
+                        {client.category}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-7 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-black text-[#185bff] uppercase tracking-wider">
+                        Client 0{idx + 1}
+                      </span>
+                      <ArrowUpRight className="w-5 h-5 text-gray-400 group-hover:text-[#185bff] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                    </div>
+                    <h3 className="text-2xl font-black text-[#111216]">
+                      {client.name}
+                    </h3>
+                    <p className="text-sm text-[#606470] leading-relaxed">
+                      {client.description}
+                    </p>
                   </div>
                 </div>
 
-                <div className="p-8 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#185bff] uppercase tracking-wider">
-                      {project.category}
-                    </span>
-                    <ArrowUpRight className="w-5 h-5 text-gray-400 group-hover:text-[#185bff] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-[#111216]">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-[#606470] leading-relaxed">
-                    {project.description}
-                  </p>
+                <div className="px-7 pb-6 pt-2 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-gray-500">
+                  <span>{client.tag}</span>
+                  <span className="text-[#185bff] group-hover:underline cursor-pointer">View Deliverables →</span>
                 </div>
               </div>
             ))}
+
+            {/* Quick 6th card: Work with us */}
+            <div className="rounded-3xl p-8 bg-gradient-to-br from-[#101213] to-[#1a1d24] text-white flex flex-col justify-between shadow-xl">
+              <div className="space-y-4">
+                <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#84f100] text-black">
+                  YOUR TURN
+                </span>
+                <h3 className="text-2xl font-black text-white">
+                  Ready to Grow Your Business?
+                </h3>
+                <p className="text-sm text-gray-300 leading-relaxed">
+                  Join our happy clients across retail, jewellery, legal, and healthcare. Let’s create something unforgettable together.
+                </p>
+              </div>
+              <div className="pt-6">
+                <button
+                  onClick={() => nav('/contact')}
+                  className="w-full py-3.5 px-6 rounded-full bg-[#185bff] hover:bg-[#0047eb] text-white font-bold text-sm transition-all duration-200 cursor-pointer flex items-center justify-center gap-2"
+                >
+                  <span>Start Your Project</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
           </div>
 
         </div>
       </section>
 
-      {/* 10. CLIENT TESTIMONIALS CAROUSEL (ROYAL BLUE CONTAINER EXACT LIKE CODEGHOST) */}
+      {/* 10. CLIENT TESTIMONIALS CAROUSEL */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl sm:rounded-4xl bg-[#185bff] text-white p-8 sm:p-14 lg:p-16 text-center shadow-2xl relative">
@@ -478,19 +543,16 @@ export default function HomePage({ setCurrentRoute }) {
               CLIENT TESTIMONIALS
             </p>
 
-            {/* 5 Stars */}
             <div className="flex items-center justify-center gap-1.5 mb-8">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-6 h-6 fill-white text-white" />
               ))}
             </div>
 
-            {/* Testimonial Quote */}
             <p className="text-xl sm:text-2xl md:text-3xl font-bold leading-relaxed text-white max-w-3xl mx-auto">
               "{clientReviews[activeReviewIndex].quote}"
             </p>
 
-            {/* Author */}
             <div className="mt-8 pt-4">
               <p className="text-lg font-extrabold text-white">
                 {clientReviews[activeReviewIndex].client}
@@ -500,7 +562,6 @@ export default function HomePage({ setCurrentRoute }) {
               </p>
             </div>
 
-            {/* Carousel Dots */}
             <div className="flex items-center justify-center gap-2 mt-8">
               {clientReviews.map((_, i) => (
                 <button
@@ -562,7 +623,7 @@ export default function HomePage({ setCurrentRoute }) {
         </div>
       </section>
 
-      {/* 12. FINAL CALL TO ACTION (CODEGHOST STYLE) */}
+      {/* 12. FINAL CALL TO ACTION */}
       <section className="py-24 bg-white text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <p className="text-xs font-extrabold uppercase tracking-widest text-[#185bff]">
