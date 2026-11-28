@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 import { siteConfig } from '../data/websiteData';
 
 export default function TopBar() {
@@ -34,11 +34,6 @@ export default function TopBar() {
             <Phone className="w-3.5 h-3.5 text-[#6496E8]" />
             <span>{siteConfig.phone}</span>
           </a>
-
-          <div className="hidden sm:flex items-center gap-1.5 text-[#EAF1FC]/80">
-            <MapPin className="w-3.5 h-3.5 text-[#6496E8]" />
-            <span>{siteConfig.location}</span>
-          </div>
         </div>
       </div>
     </div>

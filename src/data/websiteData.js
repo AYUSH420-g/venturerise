@@ -6,8 +6,6 @@ export const siteConfig = {
   phone: "+91 8780788923",
   phoneRaw: "+918780788923",
   whatsappUrl: "https://wa.me/918780788923",
-  location: "Ahmedabad, Gujarat",
-  address: "Privilon - B Wing, SG Highway, Ahmedabad - 380054",
   welcomeBanner: "BUILDING BOLD BRANDS",
   description: "venturerise crafts high-converting digital marketing campaigns and bespoke modern websites that turn visitors into loyal customers.",
   socials: {
@@ -31,8 +29,6 @@ export const heroContent = {
 
 export const founderMission = {
   quote: "At venturerise, we’re more than just a team of designers, marketers and developers—we’re passionate creators who craft digital experiences that truly connect with your customers. Our mission is to build brands that not only capture attention but also leave a lasting mark and create unforgettable connections.",
-  author: "Krunal Soni & Ayush Soni",
-  role: "Co-Founders & CEOs",
   company: "venturerise"
 };
 

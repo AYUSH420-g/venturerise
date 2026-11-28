@@ -160,45 +160,23 @@ export default function HomePage({ setCurrentRoute }) {
         </div>
       </section>
 
-      {/* 3. VIBRANT ROYAL BLUE MISSION STATEMENT CARD - CO-FOUNDERS & CEOS */}
+      {/* 3. VIBRANT ROYAL BLUE MISSION STATEMENT CARD */}
       <section className="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl sm:rounded-4xl bg-[#185bff] text-white p-8 sm:p-14 lg:p-18 text-center relative shadow-2xl overflow-hidden">
           
           <div className="absolute -top-24 -right-24 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
           <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-blue-800/40 rounded-full blur-3xl pointer-events-none"></div>
 
-          <div className="relative z-10 max-w-4xl mx-auto space-y-8">
+          <div className="relative z-10 max-w-4xl mx-auto space-y-6">
+            <span className="inline-block text-xs font-extrabold uppercase tracking-widest text-blue-200">
+              OUR MISSION
+            </span>
             <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold leading-relaxed sm:leading-snug tracking-tight">
               "{founderMission.quote}"
             </p>
-
-            {/* Co-Founders & CEOs Attribution */}
-            <div className="pt-4 flex flex-col items-center justify-center gap-3">
-              <div className="flex items-center justify-center -space-x-3">
-                <div className="w-14 h-14 rounded-full overflow-hidden ring-4 ring-white/30 bg-white/10 flex items-center justify-center shadow-lg z-10">
-                  <img 
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" 
-                    alt="Krunal Soni"
-                    className="w-full h-full object-cover" 
-                  />
-                </div>
-                <div className="w-14 h-14 rounded-full overflow-hidden ring-4 ring-white/30 bg-white/10 flex items-center justify-center shadow-lg">
-                  <img 
-                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" 
-                    alt="Ayush Soni"
-                    className="w-full h-full object-cover" 
-                  />
-                </div>
-              </div>
-              <div>
-                <p className="text-xl font-black text-white tracking-wide">
-                  {founderMission.author}
-                </p>
-                <p className="text-sm text-blue-100 font-semibold tracking-wide mt-0.5">
-                  {founderMission.role} · {siteConfig.name}
-                </p>
-              </div>
-            </div>
+            <p className="text-sm text-blue-100 font-semibold tracking-wide pt-2">
+              {siteConfig.name} · {siteConfig.tagline}
+            </p>
           </div>
 
         </div>
@@ -348,7 +326,7 @@ export default function HomePage({ setCurrentRoute }) {
                   Let’s Build Something Unforgettable
                 </h3>
                 <p className="text-sm text-blue-100 leading-relaxed">
-                  Schedule your free discovery consultation with Krunal & Ayush today.
+                  Schedule your free discovery consultation with our team today.
                 </p>
               </div>
               <div className="pt-6">

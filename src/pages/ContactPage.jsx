@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, MessageCircle, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { Mail, Phone, Send, MessageCircle, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { siteConfig } from '../data/websiteData';
 
 export default function ContactPage({ onShowToast }) {
@@ -118,17 +118,6 @@ export default function ContactPage({ onShowToast }) {
                   <p className="text-lg font-bold text-[#111216]">{siteConfig.email}</p>
                 </div>
               </a>
-
-              <div className="p-5 rounded-2xl bg-gray-50 border border-gray-200/80 flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-[#115cfa]">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">Office</p>
-                  <p className="text-base font-bold text-[#111216]">{siteConfig.address}</p>
-                  <p className="text-sm text-[#606470]">{siteConfig.location}</p>
-                </div>
-              </div>
             </div>
 
             {/* Instant WhatsApp Action Card */}

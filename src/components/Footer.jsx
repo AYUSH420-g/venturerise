@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MessageCircle, Instagram, Facebook, Linkedin, ArrowUpRight, Phone, Mail, MapPin } from 'lucide-react';
+import { MessageCircle, Instagram, Facebook, Linkedin, ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '../data/websiteData';
 
 export default function Footer({ setCurrentRoute, onShowToast }) {
@@ -32,7 +32,7 @@ export default function Footer({ setCurrentRoute, onShowToast }) {
         {/* Main 4-column footer layout exact like CodeGhost */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-[#1e2029]">
           
-          {/* Column 1: Brand Info & Location */}
+          {/* Column 1: Brand Info */}
           <div className="lg:col-span-4 space-y-5">
             <button 
               onClick={() => nav('/')}
@@ -49,11 +49,9 @@ export default function Footer({ setCurrentRoute, onShowToast }) {
               <span className="w-1.5 h-1.5 rounded-full bg-[#84f100] inline-block mb-1"></span>
             </button>
 
-            <div className="space-y-1.5 text-sm text-[#888c99]">
-              <p className="font-medium text-white">{siteConfig.name}</p>
-              <p>{siteConfig.address}</p>
-              <p>{siteConfig.location}</p>
-            </div>
+            <p className="text-sm text-[#888c99] leading-relaxed">
+              {siteConfig.description}
+            </p>
 
             <div className="pt-2 space-y-2">
               <p className="text-xs font-bold text-white uppercase tracking-wider">Let's Talk</p>
