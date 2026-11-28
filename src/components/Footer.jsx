@@ -49,10 +49,6 @@ export default function Footer({ setCurrentRoute, onShowToast }) {
               <span className="w-1.5 h-1.5 rounded-full bg-[#84f100] inline-block mb-1"></span>
             </button>
 
-            <p className="text-sm text-[#888c99] leading-relaxed">
-              {siteConfig.description}
-            </p>
-
             <div className="pt-2 space-y-2">
               <p className="text-xs font-bold text-white uppercase tracking-wider">Let's Talk</p>
               <p>
