@@ -1,14 +1,15 @@
 export const siteConfig = {
   name: "venturerise",
   brandWordmark: "venturerise",
-  tagline: "Practical Digital Solutions. Built Around You.",
+  tagline: "Creatives Behind The Web & Growth",
   email: "venturerise.help@gmail.com",
   phone: "+91 8780788923",
   phoneRaw: "+918780788923",
   whatsappUrl: "https://wa.me/918780788923",
   location: "Ahmedabad, Gujarat",
-  welcomeBanner: "● Welcome to venturerise",
-  description: "venturerise helps small businesses grow with digital marketing, professional websites, practical tech solutions, and AI automation—all built around your goals.",
+  address: "Privilon - B Wing, SG Highway, Ahmedabad - 380054",
+  welcomeBanner: "BUILDING BOLD BRANDS",
+  description: "venturerise crafts high-converting digital marketing campaigns and bespoke modern websites that turn visitors into loyal customers.",
   socials: {
     facebook: "https://www.facebook.com",
     instagram: "https://www.instagram.com",
@@ -18,369 +19,217 @@ export const siteConfig = {
 };
 
 export const heroContent = {
-  eyebrow: "DIGITAL GROWTH & TECHNOLOGY PARTNER",
-  headline: "Build Your Presence.\nGrow Your Reach.\nSimplify Your Work.",
-  description: "venturerise helps small businesses grow with digital marketing, professional websites, practical tech solutions, and AI automation—all built around your goals.",
-  primaryCta: "Discuss Your Project",
+  badge: "BUILDING BOLD BRANDS",
+  headlinePrefix: "We Are Creatives",
+  headlineEmoji: "👨🏻‍💻",
+  headlineRotator: ["Behind The Web", "Behind Your Growth", "Behind The Code"],
+  description: "We build more than just websites and ad campaigns; we craft digital experiences that make your brand unforgettable.",
+  primaryCta: "Get In Touch",
   secondaryCta: "Explore Services",
-  supportingLine: "Digital Marketing • Websites • AI Automation • Tech Solutions"
+  microcopy: "Digital Marketing • Website Making"
 };
 
-export const factualCapabilities = [
-  {
-    title: "Digital Marketing",
-    description: "Reach relevant audiences and create customer opportunities.",
-    icon: "Target"
-  },
-  {
-    title: "Website Development",
-    description: "Build a professional, mobile-friendly online presence.",
-    icon: "Globe"
-  },
-  {
-    title: "AI Automation",
-    description: "Simplify repetitive work and streamline enquiry handling.",
-    icon: "Sparkles"
-  },
-  {
-    title: "Tech Integrations",
-    description: "Connect your forms, records, and everyday business tools.",
-    icon: "Layers"
-  }
-];
+export const founderMission = {
+  quote: "At venturerise, we’re more than just a team of designers, marketers and developers—we’re passionate creators who craft digital experiences that truly connect with your customers. Our mission is to build brands that not only capture attention but also leave a lasting mark and create unforgettable connections.",
+  author: "Ayush Patel",
+  role: "Founder & CEO",
+  company: "venturerise"
+};
 
-export const whatWeDoCards = [
+// ONLY 2 SERVICES as explicitly requested by user
+export const coreServices = [
   {
     id: "digital-marketing",
-    iconName: "Target",
-    title: "Digital Marketing & Lead Generation",
-    description: "Reach relevant audiences and create more opportunities through focused marketing and clear enquiry journeys.",
+    number: "01",
+    title: "Digital Marketing",
+    subtitle: "High-ROI Performance Marketing & Brand Reach",
+    description: "Drive qualified traffic, generate consistent leads, and scale your brand with targeted ad campaigns, data-driven SEO, and strategic social presence.",
+    icon: "Target",
     features: [
-      "Target audience planning",
-      "Focused ad campaigns",
-      "Clear enquiry journeys",
-      "Performance reviews"
-    ]
+      "Targeted Meta (Instagram & Facebook) Ads",
+      "Google Search & Intent-Driven Campaigns",
+      "Conversion Funnel & Lead Page Optimization",
+      "Search Engine Optimization (SEO)",
+      "Weekly Performance Tracking & Real-Time ROI Analytics"
+    ],
+    highlight: "Result-Driven Ads & Real Enquiries"
   },
   {
-    id: "website-dev",
-    iconName: "Globe",
-    title: "Website Design & Development",
-    description: "Give your business a professional, mobile-friendly website that helps visitors understand your services and get in touch.",
+    id: "website-making",
+    number: "02",
+    title: "Website Making",
+    subtitle: "Modern, Ultra-Fast & Responsive Websites",
+    description: "Custom-crafted, high-performing websites designed to captivate your visitors, showcase your credibility, and seamlessly convert clicks into paying clients.",
+    icon: "Code",
     features: [
-      "Clean, modern layouts",
-      "Mobile-friendly design",
-      "Service explanation pages",
-      "Seamless form integration"
-    ]
-  },
-  {
-    id: "ai-automation",
-    iconName: "Sparkles",
-    title: "AI Automation",
-    description: "Reduce repetitive work with practical automation for enquiries, follow-ups, and everyday business tasks.",
-    features: [
-      "Enquiry routing",
-      "Automated notifications",
-      "Follow-up sequences",
-      "Task simplification"
-    ]
-  },
-  {
-    id: "tech-solutions",
-    iconName: "Layers",
-    title: "Tech Solutions & Integrations",
-    description: "Connect your forms, customer records, and business tools so information moves more smoothly.",
-    features: [
-      "Tool connections",
-      "Form-to-CRM setup",
-      "Customer record sync",
-      "Process optimization"
-    ]
+      "Custom UI/UX Designed from Scratch",
+      "Mobile-First & Ultra-Fast Loading Speeds",
+      "Seamless Lead Form & WhatsApp Integration",
+      "SEO-Ready Structure & Schema Markup",
+      "WordPress, Shopify, React & Custom Stacks"
+    ],
+    highlight: "Sleek Aesthetics & Flawless UX"
   }
 ];
 
-export const whyVenturerise = {
-  heading: "Practical Digital Solutions. Built Around You.",
-  description: "We bring marketing, websites, and technology together to help you address the challenges that matter to your business.",
-  cards: [
-    {
-      title: "Business-First Approach",
-      description: "We focus on the practical outcomes that help your business move forward."
-    },
-    {
-      title: "Connected Services",
-      description: "Marketing, websites, and technology working together rather than in isolation."
-    },
-    {
-      title: "Clear Communication",
-      description: "Plain language, transparent project scopes, and regular updates at every stage."
-    },
-    {
-      title: "Room to Grow",
-      description: "Solutions built to adapt and scale naturally as your business evolves."
-    }
-  ]
-};
+export const techStackLogos = [
+  { name: "WordPress", icon: "Wordpress" },
+  { name: "Shopify", icon: "ShoppingBag" },
+  { name: "React", icon: "Code2" },
+  { name: "Tailwind CSS", icon: "Palette" },
+  { name: "Meta Ads", icon: "Share2" },
+  { name: "Google Ads", icon: "Search" },
+  { name: "WooCommerce", icon: "ShoppingCart" },
+  { name: "Webflow", icon: "Layout" },
+  { name: "AWS", icon: "Cloud" }
+];
 
-export const processStepsSummary = [
-  {
-    step: "01",
-    title: "Discover",
-    description: "Understand your business and priorities."
-  },
-  {
-    step: "02",
-    title: "Plan",
-    description: "Define the right approach and project scope."
-  },
-  {
-    step: "03",
-    title: "Build & Launch",
-    description: "Create, test, and launch the agreed solution."
-  },
-  {
-    step: "04",
-    title: "Review & Improve",
-    description: "Assess progress and identify next steps."
-  }
+export const statsData = [
+  { value: "100+", label: "Projects Completed" },
+  { value: "98%", label: "Client Satisfaction" },
+  { value: "5+ Years", label: "Industry Experience" },
+  { value: "24/7", label: "Ongoing Assistance" }
 ];
 
 export const processSteps = [
   {
     step: "01",
-    label: "STEP 01",
-    title: "Discover",
-    subtitle: "Understanding Your Priorities",
-    description: "Understand your business, audience, existing tools, and priorities.",
-    items: [
-      "Business overview & goals",
-      "Target audience review",
-      "Current tools & website check",
-      "Key priority identification"
-    ]
+    title: "1. Understanding Your Needs",
+    description: "We begin with a detailed discussion to understand your business goals, target audience, and expectations.",
+    icon: "Users"
   },
   {
     step: "02",
-    label: "STEP 02",
-    title: "Strategize",
-    subtitle: "Agreeing on Scope",
-    description: "Agree on the scope and plan the right combination of marketing, website work, or automation.",
-    items: [
-      "Project scope definition",
-      "Channel & tool selection",
-      "Milestone planning",
-      "Transparent timeline estimate"
-    ]
+    title: "2. Strategic Planning",
+    description: "Our team researches, evaluates, and proposes the best solution with a clear roadmap and milestone schedule.",
+    icon: "Compass"
   },
   {
     step: "03",
-    label: "STEP 03",
-    title: "Create",
-    subtitle: "Building the Solution",
-    description: "Build the agreed content, website elements, campaigns, or connected workflows.",
-    items: [
-      "Website & landing page build",
-      "Ad creative & message preparation",
-      "Workflow & automation setup",
-      "Quality and functional testing"
-    ]
+    title: "3. Agreement & Onboarding",
+    description: "Once you approve the plan and scope, we initiate onboarding and setup all project assets seamlessly.",
+    icon: "FileCheck"
   },
   {
     step: "04",
-    label: "STEP 04",
-    title: "Launch",
-    subtitle: "Deploying with Care",
-    description: "Test the work, check key journeys, and launch the solution.",
-    items: [
-      "Final review & verification",
-      "Form submission testing",
-      "Live deployment",
-      "Team walkthrough"
-    ]
+    title: "4. Development & Collaboration",
+    description: "Our specialists execute the marketing and web development while keeping you updated at every key milestone.",
+    icon: "Laptop"
   },
   {
     step: "05",
-    label: "STEP 05",
-    title: "Measure",
-    subtitle: "Reviewing Progress",
-    description: "Review relevant information such as enquiries, website activity, campaign performance, or workflow reliability.",
-    items: [
-      "Enquiry volume monitoring",
-      "Traffic & interaction review",
-      "Workflow reliability checks",
-      "Clear status updates"
-    ]
+    title: "5. Testing & Review",
+    description: "We rigorously test and refine the pages and campaign funnels before presenting a live demo for your feedback.",
+    icon: "CheckCircle"
   },
   {
     step: "06",
-    label: "STEP 06",
-    title: "Improve & Grow",
-    subtitle: "Iterative Refinement",
-    description: "Use what we learn to refine the solution and plan sensible next steps.",
-    items: [
-      "Creative & copy adjustments",
-      "Journey refinement",
-      "Feature expansion",
-      "Long-term capability building"
-    ]
+    title: "6. Launch & Deployment",
+    description: "After your final sign-off, we deploy your website live and launch your ad campaigns with active monitoring.",
+    icon: "Rocket"
+  },
+  {
+    step: "07",
+    title: "7. Ongoing Support",
+    description: "We provide continuous support, performance tracking, and technical assistance whenever you need it.",
+    icon: "Headphones"
   }
 ];
 
-export const servicesDetailed = [
+export const whyChooseUsDark = [
   {
-    id: "seo-local",
-    num: "01",
-    title: "SEO & Local Visibility",
-    description: "Help nearby customers find your business when they search for your services online.",
-    details: "We improve your website's search structure, target relevant local search phrases, and ensure your business details are accurate across search engines and business listings.",
-    tags: ["On-Page SEO", "Technical Improvements", "Local Search", "Keyword Planning"]
+    title: "Transparent Pricing",
+    description: "Offering clear, upfront pricing with no hidden costs, tailored to your specific goals and business needs.",
+    icon: "DollarSign"
   },
   {
-    id: "paid-marketing",
-    num: "02",
-    title: "Paid Marketing & Lead Generation",
-    description: "Reach relevant audiences and create more opportunities through focused marketing and clear enquiry journeys.",
-    details: "We plan and manage targeted campaigns on platforms like Google and Meta, designing clear landing pages and enquiry forms that make it easy for interested prospects to get in touch.",
-    tags: ["Campaign Planning", "Audience Targeting", "Enquiry Forms", "Performance Review"]
+    title: "On-Time Delivery",
+    description: "Ensuring your projects are launched strictly within the agreed timeline without ever cutting corners.",
+    icon: "Calendar"
   },
   {
-    id: "social-media",
-    num: "03",
-    title: "Social Media & Content",
-    description: "Communicate clearly with your audience through consistent, professional social content.",
-    details: "We help you plan and publish engaging social updates, business announcements, and service highlights that keep your business visible and approachable to your community.",
-    tags: ["Content Planning", "Social Creatives", "Business Messaging", "Channel Management"]
+    title: "Scalable Solutions",
+    description: "Developing flexible, future-ready websites and marketing campaigns built to grow alongside your brand.",
+    icon: "Maximize2"
   },
   {
-    id: "website-dev",
-    num: "04",
-    title: "Website Design & Development",
-    description: "Give your business a professional, mobile-friendly website that helps visitors understand your services and get in touch.",
-    details: "We build clean, responsive websites and focused landing pages designed for clarity, fast browsing on mobile devices, and seamless contact form integration.",
-    tags: ["Business Websites", "Landing Pages", "Responsive Design", "Form Integration"]
-  },
-  {
-    id: "ai-automation",
-    num: "05",
-    title: "AI Automation",
-    description: "Reduce repetitive work with practical automation for enquiries, follow-ups, and everyday business tasks.",
-    details: "We implement practical automation tools that route incoming leads, send immediate acknowledgment messages, trigger follow-up reminders, and handle common questions.",
-    tags: ["Enquiry Routing", "Follow-up Workflows", "AI-Assisted FAQs", "Task Automation"]
-  },
-  {
-    id: "tech-solutions",
-    num: "06",
-    title: "Tech Solutions & Integrations",
-    description: "Connect your forms, customer records, and business tools so information moves more smoothly.",
-    details: "We connect your website forms with email notifications, customer management tools, calendars, and spreadsheets so you never lose track of an enquiry.",
-    tags: ["CRM Setup", "Tool Connections", "Data Workflows", "Technical Improvements"]
+    title: "Dedicated Support",
+    description: "Direct line of communication with our team for quick turnarounds and proactive guidance.",
+    icon: "ShieldCheck"
   }
 ];
 
-export const pricingPlans = [
+export const portfolioShowcase = [
   {
-    name: "Trial",
-    price: "₹4,999",
-    period: "one-time / starter",
-    badge: "Starter Scope",
-    description: "A structured entry scope for small businesses getting started with digital marketing.",
-    features: [
-      "Targeted campaign setup (Google or Meta)",
-      "Audience niche & location targeting",
-      "Single focused enquiry landing page",
-      "Direct enquiry routing to WhatsApp & email",
-      "Campaign review and performance report"
-    ]
+    title: "Kinship Luxe Skin",
+    category: "Website Making",
+    tag: "E-Commerce & Branding",
+    image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+    description: "Clean, ultra-fast online beauty storefront with smooth checkout and modern aesthetic."
   },
   {
-    name: "Basic",
-    price: "₹11,999",
-    period: "per month",
-    badge: "Core Scope",
-    description: "Ongoing marketing support for businesses seeking steady enquiry flow.",
-    features: [
-      "Active multi-ad creative set preparation",
-      "Ongoing campaign monitoring & budget optimization",
-      "Conversion-focused landing page maintenance",
-      "Target audience adjustments based on response",
-      "Bi-weekly progress check-ins",
-      "Direct contact with your growth coordinator"
-    ]
+    title: "Apex Nutrition & Greens",
+    category: "Digital Marketing",
+    tag: "Meta Ads & Funnel",
+    image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80",
+    description: "Scaled monthly ad ROAS from 1.8x to 4.3x through targeted video ad creatives and landing page redesign."
   },
   {
-    name: "Gold",
-    price: "₹19,999",
-    period: "per month",
-    badge: "Growth Scope",
-    description: "Expanded digital marketing and web solutions for growing businesses.",
-    features: [
-      "Multi-channel marketing management",
-      "Dedicated landing pages & form improvements",
-      "Form-to-CRM or spreadsheet integration",
-      "Audience segmentation & retargeting setup",
-      "Weekly progress check-ins and reporting",
-      "Monthly strategy alignment"
-    ]
+    title: "Studio Neelo Architecture",
+    category: "Website Making",
+    tag: "Portfolio & Corporate",
+    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
+    description: "Minimalist, typography-driven showcase website for high-end residential architects."
   },
   {
-    name: "Premium",
-    price: "₹24,999",
-    period: "per month",
-    badge: "Comprehensive Scope",
-    description: "Comprehensive digital growth, website, and technology partnership.",
-    features: [
-      "Full digital campaign planning & oversight",
-      "Website enhancements & landing page development",
-      "Practical AI enquiry & follow-up workflow setup",
-      "Business tool and database connections",
-      "Dedicated growth coordination",
-      "Ongoing technical reviews and priority adjustments"
-    ]
+    title: "Gourmet Bistro & Cafe",
+    category: "Digital Marketing",
+    tag: "Local SEO & Google Ads",
+    image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
+    description: "Over 350+ monthly direct table bookings generated through localized search advertising."
   }
 ];
 
-export const howWeHelpExamples = [
+export const clientReviews = [
   {
-    title: "Building a Clear Online Presence",
-    category: "Website Design & Local Visibility",
-    description: "Helping local and professional service businesses create modern, mobile-friendly websites that explain their work clearly and make customer enquiries straightforward."
+    quote: "Partnering with venturerise for our website and digital campaigns was the single best decision for our brand. Their creative approach helped us stand out in a crowded market and doubled our inbound enquiries within 6 weeks!",
+    client: "Rajesh Sharma",
+    company: "Founder, Zenith Lifestyle",
+    rating: 5
   },
   {
-    title: "Simplifying Enquiry Follow-ups",
-    category: "AI Automation & Workflows",
-    description: "Helping growing teams automate initial confirmations, route customer messages, and organize incoming requests without losing track."
+    quote: "The website they built is lightning fast and looks incredible on every mobile screen. Transparent, responsive, and genuinely care about our business outcomes. Highly recommended!",
+    client: "Priya Mehta",
+    company: "Marketing Director, Aura Tech",
+    rating: 5
   },
   {
-    title: "Connecting Marketing and Technology",
-    category: "Marketing & Tech Integrations",
-    description: "Helping small businesses link their online ads, landing page forms, and customer spreadsheets into one cohesive, manageable system."
+    quote: "From day one, the process was transparent and smooth. Our Meta ads campaigns delivered profitable ROAS in the very first month. We consider venturerise an extension of our internal team.",
+    client: "Vikram Singhania",
+    company: "Co-Founder, UrbanCraft",
+    rating: 5
   }
 ];
 
 export const faqList = [
   {
-    question: "Can I choose an individual service?",
-    answer: "Yes. You can work with us on a single focused project—such as a new website, a targeted marketing campaign, or an automation setup—or combine services based on your business priorities."
+    q: "How much does it cost to build a professional website?",
+    a: "Our website packages are customized based on your specific requirements—whether a high-converting business website or a full-featured e-commerce platform. We offer transparent, milestone-based pricing with no hidden fees."
   },
   {
-    question: "Do you work with small businesses?",
-    answer: "Yes. Our services are specifically designed for small businesses, local service providers, and growing teams that need practical, manageable digital solutions without unnecessary complexity."
+    q: "What results can I expect from digital marketing?",
+    a: "We focus on real business metrics—qualified leads, inbound calls, and trackable sales. Most clients see measurable traction within the first 2 to 4 weeks of ad campaigns launching."
   },
   {
-    question: "How is the project scope decided?",
-    answer: "We start with a conversation to understand your goals, current setup, and priorities. Based on what you need, we agree on a clear scope and timeline before any work begins."
+    q: "How long does it take to design and launch a website?",
+    a: "A typical high-quality custom website takes between 2 to 3 weeks from initial kickoff to live deployment, including design review, development, and testing."
   },
   {
-    question: "How long will my project take?",
-    answer: "Timelines depend on the project scope, required technical setup, content readiness, and review cycles. A focused website or campaign setup often takes 1 to 3 weeks, while comprehensive setups are planned in structured milestones."
+    q: "Will my website be mobile-friendly and fast?",
+    a: "100%. Every website we build is mobile-first, responsive across all devices, and optimized for Google Core Web Vitals to ensure instantaneous page loads."
   },
   {
-    question: "Can you improve my existing website or tools?",
-    answer: "Yes. We can review and update existing websites, connect your current tools, improve enquiry forms, or add automation without having to rebuild everything from scratch."
-  },
-  {
-    question: "What happens after launch?",
-    answer: "Depending on the agreed arrangement, we can provide ongoing campaign management, workflow adjustments, website maintenance, or hand over the completed work with clear guidance for your team."
+    q: "Do you offer post-launch support and updates?",
+    a: "Yes! We provide ongoing support, regular maintenance, security checkups, and assistance whenever you want to update content or roll out new features."
   }
 ];

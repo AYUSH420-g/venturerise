@@ -9,6 +9,9 @@
     "server": "node server/index.js",
     "start": "node server/index.js"
   },
+  "browserslist": [
+    "defaults"
+  ],
   "dependencies": {
     "express": "^4.19.2",
     "cors": "^2.8.5",

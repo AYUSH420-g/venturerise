@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import TopBar from './components/TopBar';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import RegisterModal from './components/RegisterModal';
 import Toast from './components/Toast';
+import { MessageSquare, ChevronUp } from 'lucide-react';
+import { siteConfig } from './data/websiteData';
 
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
@@ -16,6 +17,7 @@ export default function App() {
   const [currentRoute, setCurrentRoute] = useState(window.location.pathname || '/');
   const [registerOpen, setRegisterOpen] = useState(false);
   const [toast, setToast] = useState(null);
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
   // Sync route with browser history & manage page title/meta
   useEffect(() => {
@@ -26,41 +28,40 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  // Track scroll position for scroll-to-top button
   useEffect(() => {
-    let title = 'venturerise | Digital Marketing, Websites & AI Automation';
-    let metaDesc = 'venturerise helps small businesses grow with digital marketing, professional websites, practical tech solutions, and AI automation—all built around your goals.';
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 400);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    let title = `${siteConfig.name} - Creatives Behind The Web`;
+    let metaDesc = 'venturerise crafts high-converting digital marketing and modern, fast websites—built around your business goals.';
 
     switch (currentRoute) {
       case '/about':
-        title = 'About venturerise | Your Digital Growth Partner';
-        metaDesc = 'venturerise helps small businesses build their online presence, reach relevant customers, and simplify everyday work through marketing, websites, and technology.';
+        title = `About Us | ${siteConfig.name}`;
         break;
       case '/services':
-        title = 'Our Services | venturerise';
-        metaDesc = 'Explore digital marketing, website development, AI automation, and tech solutions tailored for small businesses.';
+        title = `Our Services | ${siteConfig.name}`;
         break;
       case '/how-it-works':
-        title = 'How We Work | venturerise';
-        metaDesc = 'A clear, practical 6-step process from discovery to launch and ongoing improvement.';
+        title = `How We Work | ${siteConfig.name}`;
         break;
       case '/contact':
-        title = 'Contact venturerise | Discuss Your Project';
-        metaDesc = 'Tell us what is next for your business. Let us discuss your website, marketing, or automation goals.';
+        title = `Contact Us | ${siteConfig.name}`;
         break;
       case '/privacy-policy':
-        title = 'Privacy Policy | venturerise';
+        title = `Privacy Policy | ${siteConfig.name}`;
         break;
       case '/terms-and-conditions':
-        title = 'Terms & Conditions | venturerise';
+        title = `Terms of Use | ${siteConfig.name}`;
         break;
       case '/refund-policy':
-        title = 'Refund & Cancellation Policy | venturerise';
-        break;
-      case '/faq':
-        title = 'Frequently Asked Questions | venturerise';
-        break;
-      case '/campaigns':
-        title = 'Our Services | venturerise';
+        title = `Refund Policy | ${siteConfig.name}`;
         break;
       default:
         break;
@@ -88,18 +89,24 @@ export default function App() {
     }, 4500);
   };
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleFloatingChat = () => {
+    const msg = encodeURIComponent(`Hello ${siteConfig.name}, I would like to discuss a project with you!`);
+    window.open(`https://wa.me/918780788923?text=${msg}`, '_blank');
+  };
+
   const renderCurrentPage = () => {
     switch (currentRoute) {
       case '/about':
         return <AboutPage setCurrentRoute={navigateTo} />;
       case '/services':
-        return <ServicesPage setCurrentRoute={navigateTo} onOpenRegister={() => setRegisterOpen(true)} />;
+      case '/campaigns':
+        return <ServicesPage setCurrentRoute={navigateTo} />;
       case '/how-it-works':
         return <HowItWorksPage setCurrentRoute={navigateTo} />;
-      case '/campaigns':
-        // Redirect /campaigns to /services
-        window.history.replaceState({}, '', '/services');
-        return <ServicesPage setCurrentRoute={navigateTo} onOpenRegister={() => setRegisterOpen(true)} />;
       case '/contact':
         return <ContactPage onShowToast={showToast} />;
       case '/privacy-policy':
@@ -112,37 +119,55 @@ export default function App() {
         return <LegalPage type="faq" setCurrentRoute={navigateTo} />;
       case '/':
       default:
-        return (
-          <HomePage
-            setCurrentRoute={navigateTo}
-            onOpenRegister={() => setRegisterOpen(true)}
-          />
-        );
+        return <HomePage setCurrentRoute={navigateTo} />;
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F4EC] text-[#526175] flex flex-col font-sans selection:bg-[#1554B8] selection:text-white">
-      {/* Announcement Top Bar */}
-      <TopBar />
-
-      {/* Main Header / Navigation */}
+    <div className="min-h-screen bg-white text-[#111216] flex flex-col font-sans selection:bg-[#115cfa] selection:text-white">
+      
+      {/* Clean Sticky Header exact like CodeGhost */}
       <Navbar
         currentRoute={currentRoute}
         setCurrentRoute={navigateTo}
-        onOpenRegister={() => setRegisterOpen(true)}
       />
 
-      {/* Page Content */}
+      {/* Main Page Content */}
       <main className="flex-1">
         {renderCurrentPage()}
       </main>
 
-      {/* Footer */}
+      {/* 4-Column Dark Footer exact like CodeGhost */}
       <Footer
         setCurrentRoute={navigateTo}
         onShowToast={showToast}
       />
+
+      {/* FLOATING CONTROLS (BOTTOM-RIGHT) EXACT LIKE CODEGHOST */}
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 pointer-events-auto">
+        
+        {/* Scroll to Top circular button */}
+        {showScrollTop && (
+          <button
+            onClick={scrollToTop}
+            className="w-11 h-11 rounded-full bg-[#101213] hover:bg-black text-white flex items-center justify-center shadow-lg transition-all transform hover:-translate-y-1 cursor-pointer border border-white/10"
+            aria-label="Scroll to top"
+          >
+            <ChevronUp className="w-5 h-5" />
+          </button>
+        )}
+
+        {/* Floating "Chat with us" pill button exact like CodeGhost (#1f93ff / #115cfa) */}
+        <button
+          onClick={handleFloatingChat}
+          className="group flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-[#115cfa] hover:bg-[#044fed] text-white font-semibold text-sm shadow-xl transition-all transform hover:scale-105 active:scale-95 cursor-pointer"
+          aria-label="Chat with us"
+        >
+          <div className="w-2.5 h-2.5 rounded-full bg-[#b1f520]"></div>
+          <span className="tracking-wide">Chat with us</span>
+        </button>
+
+      </div>
 
       {/* Register / Consultation Modal */}
       <RegisterModal
@@ -151,7 +176,7 @@ export default function App() {
         onShowToast={showToast}
       />
 
-      {/* Floating Notifications */}
+      {/* Toast notifications */}
       <Toast toast={toast} onClose={() => setToast(null)} />
     </div>
   );

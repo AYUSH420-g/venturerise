@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Sparkles, CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react';
+import { X, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { siteConfig } from '../data/websiteData';
 
 export default function RegisterModal({ isOpen, onClose, onShowToast }) {
@@ -9,8 +9,7 @@ export default function RegisterModal({ isOpen, onClose, onShowToast }) {
     name: '',
     phone: '',
     email: '',
-    businessType: 'Small Business',
-    serviceInterest: 'Digital Marketing & Lead Generation'
+    serviceInterest: 'Digital Marketing'
   });
   const [submitting, setSubmitting] = useState(false);
 
@@ -31,8 +30,7 @@ export default function RegisterModal({ isOpen, onClose, onShowToast }) {
           phone: form.phone,
           email: form.email,
           service: form.serviceInterest,
-          budget: 'Project Registration',
-          message: `Onboarding request for ${form.businessType}. Service interest: ${form.serviceInterest}`
+          message: `Consultation request for ${form.serviceInterest}`
         })
       });
     } catch (e) {
@@ -42,133 +40,107 @@ export default function RegisterModal({ isOpen, onClose, onShowToast }) {
     }
 
     const waText = encodeURIComponent(
-      `Hello venturerise,\nName: ${form.name}\nPhone: ${form.phone}\nBusiness: ${form.businessType}\nInterest: ${form.serviceInterest}`
+      `Hello ${siteConfig.name},\nName: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email || 'N/A'}\nService: ${form.serviceInterest}`
     );
     window.open(`https://wa.me/918780788923?text=${waText}`, '_blank');
 
-    onShowToast?.({ type: 'success', message: 'Registration submitted! Opening WhatsApp...' });
+    onShowToast?.({ type: 'success', message: 'Request submitted! Opening WhatsApp...' });
     onClose();
   };
 
   return (
-    <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-[#14243B]/60 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-lg bg-white border border-[#E3DFD5] rounded-3xl p-6 sm:p-8 shadow-xl text-[#526175]">
+    <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-[#101213]/70 backdrop-blur-sm animate-fadeIn">
+      <div className="relative w-full max-w-lg bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-2xl text-[#111216]">
         
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-xl text-[#526175] hover:text-[#14243B] hover:bg-[#F7F4EC] transition"
+          className="absolute top-5 right-5 p-2 rounded-xl text-gray-400 hover:text-black hover:bg-gray-100 transition cursor-pointer"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
         </button>
 
-        {/* Modal Header */}
-        <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EAF1FC] border border-[#D5E4F9] text-[#1554B8] text-xs font-bold uppercase tracking-wider mb-2">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Project Registration</span>
+        <div className="mb-6 space-y-1">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#b1f520] text-black font-extrabold text-[11px] uppercase tracking-wider mb-2">
+            <span>GET IN TOUCH</span>
           </div>
-          <h3 className="text-2xl font-black text-[#14243B]">
-            Connect with <span className="text-[#1554B8]">venturerise</span>
+          <h3 className="text-2xl font-black text-[#111216]">
+            Start Your Project
           </h3>
-          <p className="text-xs text-[#526175] mt-1">
-            Share your project focus and discuss a practical way forward with our team.
+          <p className="text-sm text-[#606470]">
+            Tell us about your brand and let’s discuss the right marketing and web strategy.
           </p>
         </div>
 
-        {/* Registration Form */}
-        <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-[#14243B] font-semibold mb-1">Your Full Name *</label>
+            <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
+              Your Name *
+            </label>
             <input
               type="text"
               required
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              placeholder="e.g. Rahul Sharma"
-              className="w-full px-4 py-2.5 bg-[#F7F4EC] border border-[#E3DFD5] rounded-xl text-[#14243B] placeholder-[#526175]/60 focus:outline-none focus:border-[#1554B8]"
+              placeholder="e.g. John Doe"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#115cfa] focus:ring-1 focus:ring-[#115cfa] transition text-sm text-[#111216]"
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-[#14243B] font-semibold mb-1">Phone / WhatsApp *</label>
-              <input
-                type="tel"
-                required
-                value={form.phone}
-                onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                placeholder="+91 87807 88923"
-                className="w-full px-4 py-2.5 bg-[#F7F4EC] border border-[#E3DFD5] rounded-xl text-[#14243B] placeholder-[#526175]/60 focus:outline-none focus:border-[#1554B8]"
-              />
-            </div>
-            <div>
-              <label className="block text-[#14243B] font-semibold mb-1">Email Address</label>
-              <input
-                type="email"
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                placeholder="you@company.com"
-                className="w-full px-4 py-2.5 bg-[#F7F4EC] border border-[#E3DFD5] rounded-xl text-[#14243B] placeholder-[#526175]/60 focus:outline-none focus:border-[#1554B8]"
-              />
-            </div>
+          <div>
+            <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
+              Phone Number *
+            </label>
+            <input
+              type="tel"
+              required
+              value={form.phone}
+              onChange={(e) => setForm({ ...form, phone: e.target.value })}
+              placeholder="+91 98765 43210"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#115cfa] focus:ring-1 focus:ring-[#115cfa] transition text-sm text-[#111216]"
+            />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-[#14243B] font-semibold mb-1">Business Type</label>
-              <select
-                value={form.businessType}
-                onChange={(e) => setForm({ ...form, businessType: e.target.value })}
-                className="w-full px-4 py-2.5 bg-[#F7F4EC] border border-[#E3DFD5] rounded-xl text-[#14243B] focus:outline-none focus:border-[#1554B8]"
-              >
-                <option value="Small Business">Small Business</option>
-                <option value="Local Service">Local Service</option>
-                <option value="Professional Practice">Professional Practice</option>
-                <option value="Trade & Retail">Trade & Retail</option>
-                <option value="Online Business">Online Business</option>
-                <option value="Other">Other Business</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-[#14243B] font-semibold mb-1">Service Interest</label>
-              <select
-                value={form.serviceInterest}
-                onChange={(e) => setForm({ ...form, serviceInterest: e.target.value })}
-                className="w-full px-4 py-2.5 bg-[#F7F4EC] border border-[#E3DFD5] rounded-xl text-[#14243B] focus:outline-none focus:border-[#1554B8]"
-              >
-                <option value="Digital Marketing & Lead Generation">Digital Marketing & Lead Gen</option>
-                <option value="SEO & Local Visibility">SEO & Local Visibility</option>
-                <option value="Website Design & Development">Website Design & Dev</option>
-                <option value="AI Automation">AI Automation</option>
-                <option value="Tech Solutions & Integrations">Tech Solutions & Integrations</option>
-                <option value="General Guidance">General Guidance</option>
-              </select>
-            </div>
+          <div>
+            <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
+              Email Address
+            </label>
+            <input
+              type="email"
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              placeholder="john@example.com"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#115cfa] focus:ring-1 focus:ring-[#115cfa] transition text-sm text-[#111216]"
+            />
           </div>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full py-3.5 rounded-xl text-sm font-bold text-white bg-[#1554B8] hover:bg-[#104396] shadow-sm flex items-center justify-center gap-2 transition transform hover:-translate-y-0.5 active:translate-y-0 mt-2 disabled:opacity-50"
-          >
-            <span>Confirm on WhatsApp</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+          <div>
+            <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
+              Service Needed *
+            </label>
+            <select
+              value={form.serviceInterest}
+              onChange={(e) => setForm({ ...form, serviceInterest: e.target.value })}
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#115cfa] focus:ring-1 focus:ring-[#115cfa] transition text-sm text-[#111216] bg-white"
+            >
+              <option value="Digital Marketing">01. Digital Marketing</option>
+              <option value="Website Making">02. Website Making</option>
+              <option value="Both Marketing & Website">Both Marketing & Website</option>
+            </select>
+          </div>
+
+          <div className="pt-2">
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full py-4 px-6 rounded-full bg-[#115cfa] hover:bg-[#044fed] text-white font-bold text-sm shadow-btn transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>{submitting ? 'Submitting...' : 'Send & Chat on WhatsApp'}</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
+          </div>
         </form>
-
-        <div className="mt-4 pt-4 border-t border-[#E3DFD5] flex items-center justify-center gap-6 text-[11px] text-[#526175]">
-          <span className="flex items-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
-            100% Privacy
-          </span>
-          <span className="flex items-center gap-1">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#1554B8]" />
-            Practical Scope
-          </span>
-        </div>
 
       </div>
     </div>

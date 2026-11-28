@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShieldCheck, FileText, RefreshCw, ChevronDown } from 'lucide-react';
+import { ShieldCheck, FileText, RefreshCw, ChevronDown, Plus, Minus } from 'lucide-react';
 import { faqList, siteConfig } from '../data/websiteData';
 
 export default function LegalPage({ type = 'privacy', setCurrentRoute }) {
@@ -12,34 +12,36 @@ export default function LegalPage({ type = 'privacy', setCurrentRoute }) {
 
   if (type === 'faq') {
     return (
-      <div className="min-h-screen bg-[#F7F4EC] text-[#526175] py-16">
+      <div className="min-h-screen bg-white text-[#111216] py-20 selection:bg-[#115cfa] selection:text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#1554B8]">HELP & GUIDANCE</span>
-            <h1 className="text-3xl sm:text-4xl font-black text-[#14243B] mt-2">Frequently Asked Questions</h1>
-            <p className="text-sm text-[#526175] mt-2">Find clear answers about our services, working process, and project scopes.</p>
+          <div className="text-center mb-16 space-y-3">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#115cfa]">HELP & GUIDANCE</span>
+            <h1 className="text-3xl sm:text-5xl font-black text-[#111216]">Frequently Asked Questions</h1>
+            <p className="text-base text-[#606470]">Find clear answers about our digital marketing, website development, and working process.</p>
           </div>
 
           <div className="space-y-4">
             {faqList.map((faq, idx) => {
               const isOpen = openFaq === idx;
+              const question = faq.question || faq.q;
+              const answer = faq.answer || faq.a;
               return (
                 <div
                   key={idx}
-                  className={`rounded-2xl transition border ${
-                    isOpen ? 'bg-[#F7F4EC] border-[#1554B8]/40 shadow-xs' : 'bg-white border-[#E3DFD5] hover:border-slate-300 shadow-xs'
-                  }`}
+                  className="rounded-2xl border border-gray-200 overflow-hidden bg-white"
                 >
                   <button
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="w-full p-5 text-left flex items-center justify-between gap-4"
+                    className="w-full p-6 text-left flex items-center justify-between gap-4 font-bold text-lg text-[#111216] hover:text-[#115cfa] transition-colors cursor-pointer"
                   >
-                    <span className="font-bold text-sm sm:text-base text-[#14243B]">{faq.question}</span>
-                    <ChevronDown className={`w-5 h-5 text-[#1554B8] transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                    <span>{question}</span>
+                    <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center shrink-0">
+                      {isOpen ? <Minus className="w-4 h-4 text-[#115cfa]" /> : <Plus className="w-4 h-4 text-gray-600" />}
+                    </div>
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 text-xs sm:text-sm text-[#526175] leading-relaxed border-t border-[#E3DFD5]/60">
-                      {faq.answer}
+                    <div className="px-6 pb-6 text-[#606470] leading-relaxed border-t border-gray-100 pt-4 text-base">
+                      {answer}
                     </div>
                   )}
                 </div>
@@ -56,44 +58,44 @@ export default function LegalPage({ type = 'privacy', setCurrentRoute }) {
       case 'terms':
         return {
           title: 'Terms & Conditions',
-          subtitle: 'Last updated: January 2026',
-          icon: <FileText className="w-8 h-8 text-[#1554B8]" />,
+          subtitle: 'Last updated: 2025',
+          icon: <FileText className="w-8 h-8 text-[#115cfa]" />,
           sections: [
             {
-              heading: '1. Services & Agreements',
-              text: 'By accessing or utilizing services provided by venturerise, you agree to comply with and be bound by the terms detailed herein. venturerise provides digital marketing, website development, AI automation, and technology integration services for small businesses and commercial clients.'
+              h: '1. Service Engagement',
+              p: `${siteConfig.name} provides digital marketing and website making services. All scopes, deliverables, timelines, and payment terms are mutually agreed upon prior to project kickoff.`
             },
             {
-              heading: '2. Client Deliverables & Campaign Budgets',
-              text: 'Clients are responsible for timely provision of necessary text content, approvals, and dedicated ad spend budgets. Third-party advertising platform fees (payable to Google, Meta, or other ad networks) and software subscription fees remain separate and are managed transparently within client billing accounts.'
+              h: '2. Intellectual Property',
+              p: 'Upon full completion and clearance of agreed payments, all custom design assets and website code produced specifically for your project become your intellectual property.'
             },
             {
-              heading: '3. Intellectual Property Ownership',
-              text: 'Upon full payment for services rendered, clients retain ownership of custom landing pages, copy, website designs, and assets created specifically on their behalf.'
+              h: '3. Client Responsibilities',
+              p: 'Clients are responsible for providing necessary brand assets, access keys, and feedback in a timely manner to maintain the agreed project schedule.'
             },
             {
-              heading: '4. Limitation of Liability',
-              text: 'While venturerise applies thoughtful strategies and industry best practices to improve visibility and simplify operations, external marketplace conditions, search algorithm adjustments, and third-party platform policy changes remain outside of our direct control.'
+              h: '4. Limitation of Liability',
+              p: `${siteConfig.name} strives for perfection and maximum ROI. However, we are not liable for external third-party ad network algorithm shifts (e.g. Meta or Google policy updates) outside reasonable professional control.`
             }
           ]
         };
       case 'refund':
         return {
           title: 'Refund & Cancellation Policy',
-          subtitle: 'Transparent & Customer Friendly',
-          icon: <RefreshCw className="w-8 h-8 text-[#1554B8]" />,
+          subtitle: 'Last updated: 2025',
+          icon: <RefreshCw className="w-8 h-8 text-[#115cfa]" />,
           sections: [
             {
-              heading: '1. Starter & Trial Packages',
-              text: 'If a client purchases our Starter or Trial package and venturerise has not commenced project setup or creative drafting within 72 hours of onboarding, a 100% full refund is issued upon written request.'
+              h: '1. Milestone-Based Clarity',
+              p: 'We work on transparent milestone approvals. Payments made for completed and approved project phases or active monthly marketing campaigns are non-refundable once work has been delivered.'
             },
             {
-              heading: '2. Active Advertising & Third-Party Spend',
-              text: 'Once advertising budgets have been deployed directly onto third-party ad networks (Meta, Google) or custom design assets have been produced, external ad network spend cannot be refunded as it has been disbursed to the respective network.'
+              h: '2. Project Cancellation Prior to Kickoff',
+              p: 'If you wish to cancel an engagement before any strategic design or development work has commenced, a refund minus administrative processing fees can be issued upon written notice within 48 hours.'
             },
             {
-              heading: '3. Cancellation of Ongoing Services',
-              text: 'Monthly service arrangements may be cancelled at any time with a 14-day notice prior to the next billing cycle. We do not enforce unnecessary long-term lock-in contracts.'
+              h: '3. Scope Adjustments',
+              p: 'If project requirements shift, remaining balances can be flexibly reallocated to alternative deliverables or upcoming milestones.'
             }
           ]
         };
@@ -101,24 +103,24 @@ export default function LegalPage({ type = 'privacy', setCurrentRoute }) {
       default:
         return {
           title: 'Privacy Policy',
-          subtitle: 'Your Data Protection & Privacy',
-          icon: <ShieldCheck className="w-8 h-8 text-[#1554B8]" />,
+          subtitle: 'Last updated: 2025',
+          icon: <ShieldCheck className="w-8 h-8 text-[#115cfa]" />,
           sections: [
             {
-              heading: '1. Information We Collect',
-              text: 'venturerise collects information submitted voluntarily through our enquiry forms and contact requests (including Name, Phone Number, Email, Business Name, and Service Requirements) solely to provide requested services and project communications.'
+              h: '1. Information We Collect',
+              p: `When you submit an enquiry on ${siteConfig.name}, we collect your name, email address, phone number, and project details solely to communicate with you regarding your service requirements.`
             },
             {
-              heading: '2. Use of Information',
-              text: 'We use your information to coordinate project onboarding, share updates, answer questions, and deliver requested estimates. We do not sell, rent, or trade client information to third parties.'
+              h: '2. Use of Information',
+              p: 'We use your details to respond to project enquiries, provide quotes, send project status updates, and improve our website experience. We do not sell or share your information with unrelated third parties.'
             },
             {
-              heading: '3. Data Security & Storage',
-              text: 'We apply standard security protocols and secure cloud infrastructure to safeguard your information against unauthorized access, disclosure, or misuse.'
+              h: '3. Data Security',
+              p: 'We implement industry-standard security protocols to protect your personal information against unauthorized access, disclosure, or misuse.'
             },
             {
-              heading: '4. Contact Regarding Privacy',
-              text: `If you have questions or wish to request data modification or deletion, please contact us anytime at ${siteConfig.email} or by calling ${siteConfig.phone}.`
+              h: '4. Contact for Privacy Inquiries',
+              p: `For any questions about your data, contact us at ${siteConfig.email} or call ${siteConfig.phone}.`
             }
           ]
         };
@@ -128,38 +130,36 @@ export default function LegalPage({ type = 'privacy', setCurrentRoute }) {
   const content = getContent();
 
   return (
-    <div className="min-h-screen bg-[#F7F4EC] text-[#526175] py-16">
+    <div className="min-h-screen bg-white text-[#111216] py-20 selection:bg-[#115cfa] selection:text-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#E3DFD5] shadow-xs">
-          <div className="flex items-center gap-4 mb-6 pb-6 border-b border-[#E3DFD5]">
-            <div className="p-3.5 rounded-2xl bg-[#EAF1FC] border border-[#D5E4F9]">
-              {content.icon}
-            </div>
-            <div>
-              <h1 className="text-3xl font-black text-[#14243B]">{content.title}</h1>
-              <p className="text-xs text-[#1554B8] font-semibold mt-0.5">{content.subtitle}</p>
-            </div>
+        {/* Header */}
+        <div className="p-8 sm:p-12 rounded-3xl bg-gray-50 border border-gray-200 mb-12">
+          <div className="w-14 h-14 rounded-2xl bg-white border border-gray-200 flex items-center justify-center mb-6 shadow-xs">
+            {content.icon}
           </div>
+          <h1 className="text-3xl sm:text-5xl font-black text-[#111216] tracking-tight">{content.title}</h1>
+          <p className="text-sm font-semibold text-[#115cfa] mt-2">{content.subtitle}</p>
+        </div>
 
-          <div className="space-y-8 text-xs sm:text-sm text-[#526175] leading-relaxed">
-            {content.sections.map((sec, idx) => (
-              <div key={idx} className="space-y-2">
-                <h3 className="text-base sm:text-lg font-bold text-[#14243B]">{sec.heading}</h3>
-                <p>{sec.text}</p>
-              </div>
-            ))}
-          </div>
+        {/* Content Blocks */}
+        <div className="space-y-8">
+          {content.sections.map((sec, idx) => (
+            <div key={idx} className="p-8 rounded-3xl bg-white border border-gray-200/80 shadow-xs space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111216]">{sec.h}</h2>
+              <p className="text-base text-[#606470] leading-relaxed">{sec.p}</p>
+            </div>
+          ))}
+        </div>
 
-          <div className="mt-10 pt-6 border-t border-[#E3DFD5] flex flex-wrap gap-4 justify-between items-center text-xs">
-            <span className="text-[#526175]">venturerise • Ahmedabad, Gujarat</span>
-            <button
-              onClick={() => nav('/contact')}
-              className="text-[#1554B8] hover:underline font-bold"
-            >
-              Contact Us →
-            </button>
-          </div>
+        {/* Bottom CTA */}
+        <div className="mt-12 text-center">
+          <button
+            onClick={() => nav('/contact')}
+            className="px-8 py-3.5 rounded-full bg-[#115cfa] hover:bg-[#044fed] text-white font-bold text-sm shadow-btn transition cursor-pointer"
+          >
+            Have a Question? Contact Us
+          </button>
         </div>
 
       </div>

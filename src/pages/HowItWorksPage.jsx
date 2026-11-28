@@ -1,221 +1,155 @@
 import React, { useState } from 'react';
-import { ArrowRight, ChevronDown, CheckCircle2 } from 'lucide-react';
-import { processSteps, faqList } from '../data/websiteData';
+import { 
+  ArrowUpRight, Users, Compass, FileCheck, 
+  Laptop, CheckCircle, Rocket, Headphones, Plus, Minus
+} from 'lucide-react';
+import { processSteps, faqList, siteConfig } from '../data/websiteData';
 
 export default function HowItWorksPage({ setCurrentRoute }) {
-  const [openFaq, setOpenFaq] = useState(0); // first item open by default
+  const [activeFaq, setActiveFaq] = useState(null);
 
   const nav = (route) => {
     setCurrentRoute(route);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const toggleFaq = (idx) => {
-    setOpenFaq(openFaq === idx ? -1 : idx);
+  const toggleFaq = (index) => {
+    setActiveFaq(activeFaq === index ? null : index);
+  };
+
+  const getProcessIcon = (iconName) => {
+    switch (iconName) {
+      case 'Users': return <Users className="w-6 h-6 text-[#115cfa]" />;
+      case 'Compass': return <Compass className="w-6 h-6 text-[#115cfa]" />;
+      case 'FileCheck': return <FileCheck className="w-6 h-6 text-[#115cfa]" />;
+      case 'Laptop': return <Laptop className="w-6 h-6 text-[#115cfa]" />;
+      case 'CheckCircle': return <CheckCircle className="w-6 h-6 text-[#115cfa]" />;
+      case 'Rocket': return <Rocket className="w-6 h-6 text-[#115cfa]" />;
+      case 'Headphones':
+      default: return <Headphones className="w-6 h-6 text-[#115cfa]" />;
+    }
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F4EC] text-[#526175]">
+    <div className="min-h-screen bg-white text-[#111216] selection:bg-[#115cfa] selection:text-white">
       
-      {/* HERO SECTION */}
-      <section className="relative pt-14 pb-20 border-b border-[#E3DFD5] bg-[#F7F4EC] overflow-hidden text-center">
+      {/* 1. HERO */}
+      <section className="relative pt-16 pb-24 md:pt-24 md:pb-32 bg-white bg-grid-pattern border-b border-gray-100 text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EAF1FC] border border-[#D5E4F9] text-[#1554B8] text-xs font-bold uppercase tracking-wider mb-4 shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-[#1554B8]"></span>
-            <span>HOW IT WORKS</span>
+          
+          <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#b1f520] text-black font-extrabold text-xs tracking-wider uppercase shadow-xs mb-6">
+            <span>OUR 7-STEP JOURNEY</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#14243B] tracking-tight leading-[1.15]">
-            A Clear Process. <br />
-            <span className="text-[#1554B8]">
-              A Practical Way Forward.
-            </span>
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-[#111216] tracking-tight leading-[1.1]">
+            Our Proven Process. <br />
+            <span className="text-[#115cfa]">Transparent from Day One.</span>
           </h1>
 
-          <p className="text-base sm:text-lg text-[#526175] mt-4 max-w-2xl mx-auto leading-relaxed">
-            From the first conversation to launch and improvement, we keep the work focused on your business goals.
+          <p className="mt-6 text-lg sm:text-xl text-[#606470] max-w-2xl mx-auto leading-relaxed">
+            No confusion, no hidden delays. Here is how we turn your vision into high-performing websites and digital marketing campaigns.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-6">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <button
               onClick={() => nav('/contact')}
-              className="px-7 py-3.5 rounded-full text-sm font-bold text-white bg-[#1554B8] hover:bg-[#104396] shadow-sm transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
+              className="px-9 py-4 rounded-full bg-[#115cfa] hover:bg-[#044fed] text-white font-bold text-base shadow-btn transition-all duration-200 cursor-pointer inline-flex items-center gap-2"
             >
               <span>Discuss Your Project</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowUpRight className="w-5 h-5" />
             </button>
-            <button
-              onClick={() => {
-                const el = document.getElementById('process-section');
-                el?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="px-7 py-3.5 rounded-full text-sm font-bold text-[#14243B] hover:text-[#1554B8] bg-white hover:bg-[#EAF1FC]/40 border border-[#E3DFD5] shadow-xs transition"
+          </div>
+
+        </div>
+      </section>
+
+      {/* 2. 7 PROCESS STEPS */}
+      <section className="py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="space-y-6">
+          {processSteps.map((step, idx) => (
+            <div 
+              key={idx}
+              className="group p-8 sm:p-10 rounded-3xl bg-white border border-gray-200 hover:border-[#115cfa] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
             >
-              See Our 6 Steps
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* OUR APPROACH PHILOSOPHY */}
-      <section className="py-16 bg-white border-b border-[#E3DFD5]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#1554B8]">
-            OUR APPROACH
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#14243B] tracking-tight">
-            Clear Steps. Manageable Scopes.
-          </h2>
-          <p className="text-sm sm:text-base text-[#526175] max-w-3xl mx-auto leading-relaxed">
-            We avoid unnecessary jargon and overly complex retainers. From day one, you know what we are building, what is required, and what the milestones look like.
-          </p>
-        </div>
-      </section>
-
-      {/* DETAILED 6-STEP PROCESS ROADMAP */}
-      <section id="process-section" className="py-20 lg:py-24 border-b border-[#E3DFD5] bg-[#F7F4EC]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#1554B8]">
-              THE 6 STEPS
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#14243B] tracking-tight">
-              From Understanding to Improvement.
-            </h2>
-            <p className="text-sm text-[#526175] leading-relaxed">
-              Every project follows these structured phases to ensure clarity, quality, and consistent progress.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {processSteps.map((step) => (
-              <div
-                key={step.step}
-                className="p-7 sm:p-8 rounded-3xl bg-white border border-[#E3DFD5] hover:border-[#1554B8]/40 shadow-xs hover:shadow-md transition flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#EAF1FC] text-[#1554B8] border border-[#D5E4F9] uppercase tracking-wider">
-                      {step.label}
-                    </span>
-                    <span className="text-3xl font-black text-[#E3DFD5] font-mono">
-                      {step.step}
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl font-bold text-[#14243B] mb-1">
-                    {step.title}
+              <div className="flex items-start gap-6">
+                <span className="text-4xl sm:text-5xl font-black text-[#115cfa]">
+                  {step.step}.
+                </span>
+                <div className="space-y-2">
+                  <h3 className="text-2xl font-bold text-[#111216] group-hover:text-[#115cfa] transition-colors">
+                    {step.title.replace(/^\d+\.\s*/, '')}
                   </h3>
-                  <h4 className="text-xs font-semibold text-[#1554B8] mb-3">
-                    {step.subtitle}
-                  </h4>
-
-                  <p className="text-xs sm:text-sm text-[#526175] leading-relaxed mb-6">
+                  <p className="text-[#606470] text-base leading-relaxed max-w-2xl">
                     {step.description}
                   </p>
-
-                  <ul className="space-y-2 pt-4 border-t border-[#E3DFD5]">
-                    {step.items.map((item, iIdx) => (
-                      <li key={iIdx} className="text-xs text-[#526175] flex items-center gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#1554B8] shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               </div>
-            ))}
-          </div>
 
+              <div className="w-14 h-14 rounded-2xl bg-blue-50 group-hover:bg-[#115cfa] text-[#115cfa] group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-300 shadow-xs">
+                {getProcessIcon(step.icon)}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* FREQUENTLY ASKED QUESTIONS (ACCORDION) */}
-      <section className="py-20 lg:py-24 bg-white border-b border-[#E3DFD5]">
+      {/* 3. FAQ ACCORDION */}
+      <section className="py-20 bg-gray-50 border-t border-gray-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center mb-16 space-y-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#1554B8]">
-              COMMON QUESTIONS
+          <div className="text-center mb-16 space-y-4">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#115cfa]">
+              FREQUENT QUESTIONS
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#14243B] tracking-tight">
-              Frequently Asked Questions.
+            <h2 className="text-3xl sm:text-5xl font-black text-[#111216] tracking-tight">
+              Everything You Need to Know
             </h2>
-            <p className="text-sm text-[#526175] leading-relaxed">
-              Clear answers about our services, working arrangements, and expectations.
-            </p>
           </div>
 
           <div className="space-y-4">
             {faqList.map((faq, idx) => {
-              const isOpen = openFaq === idx;
+              const isOpen = activeFaq === idx;
               return (
-                <div
-                  key={idx}
-                  className={`rounded-2xl transition border ${
-                    isOpen 
-                      ? 'bg-[#F7F4EC] border-[#1554B8]/40 shadow-xs' 
-                      : 'bg-white border-[#E3DFD5] hover:border-slate-300 shadow-xs'
-                  }`}
-                >
+                <div key={idx} className="rounded-2xl bg-white border border-gray-200 overflow-hidden">
                   <button
                     onClick={() => toggleFaq(idx)}
-                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4"
-                    aria-expanded={isOpen}
+                    className="w-full p-6 text-left flex items-center justify-between gap-4 font-bold text-lg text-[#111216] hover:text-[#115cfa] transition-colors cursor-pointer"
                   >
-                    <span className="font-bold text-sm sm:text-base text-[#14243B]">
-                      {faq.question}
-                    </span>
-                    <ChevronDown
-                      className={`w-5 h-5 text-[#1554B8] shrink-0 transition-transform duration-300 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                    />
+                    <span>{faq.q}</span>
+                    <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center shrink-0">
+                      {isOpen ? <Minus className="w-4 h-4 text-[#115cfa]" /> : <Plus className="w-4 h-4 text-gray-600" />}
+                    </div>
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-[#526175] leading-relaxed border-t border-[#E3DFD5]/60 animate-fadeIn">
-                      {faq.answer}
+                    <div className="px-6 pb-6 text-[#606470] leading-relaxed border-t border-gray-100 pt-4">
+                      {faq.a}
                     </div>
                   )}
                 </div>
               );
             })}
           </div>
-
-          <div className="mt-12 text-center p-8 rounded-3xl bg-[#F7F4EC] border border-[#E3DFD5]">
-            <h4 className="text-lg font-bold text-[#14243B] mb-2">Have a Question About Your Specific Setup?</h4>
-            <p className="text-xs text-[#526175] mb-4">
-              We are happy to answer any questions about your current website, tools, or marketing plans.
-            </p>
-            <button
-              onClick={() => nav('/contact')}
-              className="px-6 py-2.5 rounded-full text-xs font-bold text-white bg-[#1554B8] hover:bg-[#104396] transition shadow-xs"
-            >
-              Ask a Question
-            </button>
-          </div>
-
         </div>
       </section>
 
-      {/* BOTTOM BANNER */}
-      <section className="py-16 bg-[#F7F4EC] text-center space-y-4">
-        <h3 className="text-2xl sm:text-3xl font-black text-[#14243B]">
-          Let’s Discuss Your Next Step.
-        </h3>
-        <p className="text-xs sm:text-sm text-[#526175] max-w-md mx-auto leading-relaxed">
-          Tell us where your business is today, and we will help you identify the most practical way forward.
-        </p>
-        <div className="pt-2">
-          <button
-            onClick={() => nav('/contact')}
-            className="px-8 py-3.5 rounded-full text-xs font-bold text-white bg-[#1554B8] hover:bg-[#104396] shadow-sm transition inline-flex items-center gap-2"
-          >
-            <span>Discuss Your Project</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+      {/* 4. PRE-FOOTER CTA */}
+      <section className="py-24 bg-[#115cfa] text-white text-center">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <h2 className="text-4xl sm:text-6xl font-black text-white tracking-tight">
+            Ready to Begin Step 01?
+          </h2>
+          <p className="text-lg text-blue-100 max-w-xl mx-auto">
+            Book a call with {siteConfig.name} and let’s discuss your digital marketing and website goals.
+          </p>
+          <div className="pt-4">
+            <button
+              onClick={() => nav('/contact')}
+              className="px-10 py-4 rounded-full bg-[#b1f520] hover:bg-[#a4e813] text-[#101213] font-bold text-base shadow-btn-lime transition-all duration-200 inline-flex items-center gap-2 cursor-pointer"
+            >
+              <span>Get In Touch</span>
+              <ArrowUpRight className="w-5 h-5 text-[#101213]" />
+            </button>
+          </div>
         </div>
       </section>
 

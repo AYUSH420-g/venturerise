@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { MessageSquare, Menu, X, ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '../data/websiteData';
 
-export default function Navbar({ currentRoute, setCurrentRoute, onOpenRegister }) {
+export default function Navbar({ currentRoute, setCurrentRoute }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -16,10 +16,10 @@ export default function Navbar({ currentRoute, setCurrentRoute, onOpenRegister }
 
   const navLinks = [
     { name: 'Home', path: '/' },
-    { name: 'About Us', path: '/about' },
     { name: 'Services', path: '/services' },
     { name: 'How It Works', path: '/how-it-works' },
-    { name: 'Contact Us', path: '/contact' },
+    { name: 'About', path: '/about' },
+    { name: 'Contact', path: '/contact' },
   ];
 
   const handleNavClick = (path) => {
@@ -31,121 +31,114 @@ export default function Navbar({ currentRoute, setCurrentRoute, onOpenRegister }
   return (
     <header className={`sticky top-0 z-50 transition-all duration-300 ${
       isScrolled 
-        ? 'bg-[#F7F4EC]/95 backdrop-blur-md border-b border-[#E3DFD5] shadow-sm' 
-        : 'bg-[#F7F4EC] border-b border-[#E3DFD5]/80'
+        ? 'bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-xs py-3.5' 
+        : 'bg-white/95 backdrop-blur-sm border-b border-transparent py-5'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between">
           
-          {/* Brand Logo */}
+          {/* Logo - CodeGhost style (icon + bold name) */}
           <button 
             onClick={() => handleNavClick('/')}
-            className="flex items-center gap-3 text-left focus:outline-none group"
+            className="flex items-center gap-2.5 text-left focus:outline-none group cursor-pointer"
             aria-label="venturerise home"
           >
-            <div className="w-10 h-10 rounded-xl overflow-hidden shadow-sm border border-[#E3DFD5] bg-[#F7F4EC] flex items-center justify-center group-hover:border-[#1554B8] transition-colors">
-              <img src="/favicon.svg" alt="venturerise logo" className="w-full h-full object-contain" />
+            {/* Ghost-inspired modern geometric mark */}
+            <div className="w-9 h-9 rounded-xl bg-[#111216] group-hover:bg-[#185bff] text-white flex items-center justify-center transition-all duration-300 shadow-xs">
+              <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C7.58 2 4 5.58 4 10v9.5c0 .64.77.97 1.22.53L7 18.2l2.28 1.83c.42.34 1.02.34 1.44 0L12 19l1.28 1.03c.42.34 1.02.34 1.44 0L17 18.2l1.78 1.83c.45.44 1.22.11 1.22-.53V10c0-4.42-3.58-8-8-8zm-2.5 9c-.83 0-1.5-.67-1.5-1.5S8.67 8 9.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 8 14.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+              </svg>
             </div>
-            <div>
-              <span className="text-xl sm:text-2xl font-black tracking-tight text-[#14243B] lowercase font-sans">
-                venturerise
+            <div className="flex items-center gap-1.5">
+              <span className="text-xl sm:text-2xl font-black tracking-tight text-[#111216]">
+                {siteConfig.name}
               </span>
-              <span className="block text-[10px] tracking-widest uppercase font-semibold text-[#526175]">
-                Digital & Tech Partner
-              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#84f100] inline-block mb-1"></span>
             </div>
           </button>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-1.5">
+          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
             {navLinks.map((link) => {
               const isActive = currentRoute === link.path;
               return (
                 <button
                   key={link.name}
                   onClick={() => handleNavClick(link.path)}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 relative ${
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer ${
                     isActive 
-                      ? 'text-[#1554B8] bg-[#EAF1FC] font-bold' 
-                      : 'text-[#526175] hover:text-[#1554B8] hover:bg-[#EAF1FC]/60'
+                      ? 'text-[#111216] font-bold bg-gray-100' 
+                      : 'text-[#555] hover:text-[#111216] hover:bg-gray-50'
                   }`}
                 >
                   {link.name}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-[#1554B8] rounded-full" />
-                  )}
                 </button>
               );
             })}
           </nav>
 
-          {/* Action CTAs */}
-          <div className="hidden lg:flex items-center gap-3">
+          {/* Right CTA Button - "Let's Talk" with chat bubble icon exact like CodeGhost */}
+          <div className="hidden md:flex items-center gap-3">
             <button
               onClick={() => handleNavClick('/contact')}
-              className="px-5 py-2.5 rounded-full text-sm font-bold text-white bg-[#1554B8] hover:bg-[#104396] shadow-sm hover:shadow transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-1.5"
+              className="group flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-200 bg-white hover:border-[#111216] hover:bg-[#111216] text-[#111216] hover:text-white transition-all duration-200 font-semibold text-sm cursor-pointer shadow-xs"
             >
-              <span>Discuss Your Project</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <MessageSquare className="w-4 h-4 text-[#185bff] group-hover:text-[#84f100] transition-colors" />
+              <span>Let's Talk</span>
             </button>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile menu trigger */}
           <div className="flex md:hidden items-center gap-2">
             <button
               onClick={() => handleNavClick('/contact')}
-              className="px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-[#1554B8] hover:bg-[#104396]"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-[#185bff] hover:bg-[#0047eb] transition-colors cursor-pointer"
             >
-              Discuss Project
+              <MessageSquare className="w-3.5 h-3.5" />
+              <span>Talk</span>
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-[#14243B] hover:bg-[#EAF1FC] transition"
-              aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
+              className="p-2 rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none cursor-pointer"
+              aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
-        </div>
-      </div>
 
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-[#F7F4EC] border-b border-[#E3DFD5] px-4 pt-3 pb-6 space-y-3 shadow-lg">
-          <div className="grid grid-cols-1 gap-1">
+        </div>
+
+        {/* Mobile Dropdown */}
+        {mobileMenuOpen && (
+          <div className="md:hidden mt-3 pt-3 pb-4 border-t border-gray-100 bg-white rounded-2xl p-4 shadow-xl space-y-2 animate-fadeIn">
             {navLinks.map((link) => {
               const isActive = currentRoute === link.path;
               return (
                 <button
                   key={link.name}
                   onClick={() => handleNavClick(link.path)}
-                  className={`text-left px-4 py-3 rounded-xl text-base font-semibold flex items-center justify-between ${
+                  className={`block w-full text-left px-4 py-3 rounded-xl text-base font-semibold transition cursor-pointer ${
                     isActive 
-                      ? 'bg-[#EAF1FC] text-[#1554B8] font-bold border border-[#D5E4F9]' 
-                      : 'text-[#526175] hover:bg-[#EAF1FC]/40 hover:text-[#14243B]'
+                      ? 'bg-gray-100 text-[#185bff]' 
+                      : 'text-gray-700 hover:bg-gray-50'
                   }`}
                 >
-                  <span>{link.name}</span>
-                  {isActive && <span className="w-2 h-2 rounded-full bg-[#1554B8]" />}
+                  {link.name}
                 </button>
               );
             })}
+            <div className="pt-2">
+              <button
+                onClick={() => handleNavClick('/contact')}
+                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#185bff] text-white font-bold text-sm shadow-btn cursor-pointer"
+              >
+                <MessageSquare className="w-4 h-4" />
+                <span>Let's Talk</span>
+              </button>
+            </div>
           </div>
-
-          <div className="pt-3 border-t border-[#E3DFD5] flex flex-col gap-2">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                handleNavClick('/contact');
-              }}
-              className="w-full py-3 rounded-xl text-sm font-bold text-white bg-[#1554B8] hover:bg-[#104396] flex items-center justify-center gap-2 shadow-sm"
-            >
-              <span>Discuss Your Project</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      )}
+        )}
+      </div>
     </header>
   );
 }
